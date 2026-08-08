@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#081C3A;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+    padding:40px;
+
+}
+
+.container{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+
+}
+
+/* ---------- TITLE ---------- */
+
+h1{
+
+    font-size:4rem;
+
+    opacity:0;
+
+    animation:fadeDown 1.2s forwards;
+
+}
+
+
+h2{
+
+font-size:2rem;
+
+opacity:0;
+
+animation:fadeDown 1.2s forwards;
+animation-delay:.7s;
+
+
+}
+
+.subtitle{
+
+    margin-top:10px;
+
+    color:#cfd8e3;
+
+    font-size:1.3rem;
+
+    opacity:0;
+
+    animation:fadeDown 1.2s forwards;
+    animation-delay:1.2s;
+
+}
+
+/* ---------- CARD ---------- */
+
+.card{
+
+    margin-top:45px;
+
+    width:520px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:35px;
+
+    backdrop-filter:blur(10px);
+
+    opacity:0;
+
+    animation:fadeUp 1s forwards;
+    animation-delay:1.4s;
+
+}
+
+/* ---------- QUESTIONS ---------- */
+
+.question{
+
+    font-size:1.05rem;
+
+    margin-top:28px;
+    margin-bottom:12px;
+
+}
+
+.question:first-child{
+
+    margin-top:0;
+
+}
+
+/* ---------- INPUTS ---------- */
+
+.input-row{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+}
+
+input[type="number"]{
+
+    width:90px;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:1rem;
+
+    outline:none;
+
+}
+
+.hours{
+
+    color:#d6dce5;
+
+}
+
+/* ---------- EXERCISE ---------- */
+
+.exercise-buttons{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+}
+
+.choice{
+
+    background:rgba(255,255,255,.08);
+
+    padding:14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.choice:hover{
+
+    background:rgba(255,255,255,.16);
+
+}
+
+.choice input{
+
+    margin-right:10px;
+
+}
+
+/* ---------- MOOD ---------- */
+
+.rating{
+
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+
+}
+
+.rating label{
+
+    cursor:pointer;
+
+}
+
+.rating input{
+
+    display:none;
+
+}
+
+.rating span{
+
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-weight:bold;
+    color:white;
+
+    transition:.25s;
+
+}
+
+.rating span:hover{
+
+    transform:scale(1.15);
+
+}
+
+.rating input:checked + span{
+
+    outline:3px solid white;
+
+    transform:scale(1.18);
+
+}
+
+/* Gradient */
+
+.m1{background:#d32f2f;}
+.m2{background:#e64a19;}
+.m3{background:#f57c00;}
+.m4{background:#fb8c00;}
+.m5{
+background:#fbc02d;
+color:#222;
+}
+
+.m6{
+background:#cddc39;
+color:#222;
+}
+
+.m7{
+background:#8bc34a;
+color:#222;
+}
+
+.m8{
+background:#4caf50;
+}
+
+.m9{
+background:#43a047;
+}
+
+.m10{
+background:#2e7d32;
+}
+
+.rating-labels{
+
+    display:flex;
+    justify-content:space-between;
+
+    margin-top:12px;
+
+    color:#d6dce5;
+
+    font-size:.9rem;
+
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ---------- DASHBOARD ---------- */
+
+.dashboard{
+
+margin-top:60px;
+
+width:520px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:20px;
+
+padding:35px;
+
+backdrop-filter:blur(10px);
+
+}
+
+.icon{
+
+text-align:center;
+
+font-size:4rem;
+
+margin-bottom:10px;
+
+}
+
+.dashboard h1{
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+.note{
+
+background:rgba(255,255,255,.08);
+
+border-left:5px solid #FFD54F;
+
+border-radius:12px;
+
+padding:18px;
+
+line-height:1.6;
+
+color:#d6dce5;
+
+margin-bottom:30px;
+
+}
+
+.stats{
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+}
+
+.stat{
+
+display:flex;
+
+justify-content:space-between;
+
+background:rgba(255,255,255,.05);
+
+padding:15px;
+
+border-radius:12px;
+
+}
+
+.label{
+
+color:#d6dce5;
+
+}
+
+.value{
+
+font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hey!</h1>
+<h2>Welcome to RAMI</h2>
+
+<p class="subtitle">
+Ready to log your day?
+</p>
+
+<div class="card">
+
+    <!-- Sleep -->
+
+    <div class="question">
+        How many hours of sleep did you get today?
+    </div>
+
+    <div class="input-row">
+
+        <input type="number"
+        id="sleepHours"
+        placeholder="7.5"
+        step="0.5">
+
+        <span class="hours">hours</span>
+
+    </div>
+
+    <!-- Work -->
+
+    <div class="question">
+        How many hours did you spend working today?
+    </div>
+
+    <div class="input-row">
+
+        <input type="number"
+        id="workHours"
+        placeholder="8"
+        step="0.5">
+
+        <span class="hours">hours</span>
+
+    </div>
+
+    <!-- Exercise -->
+
+    <div class="question">
+        Did you do any exercise today?
+    </div>
+
+    <div class="exercise-buttons">
+
+        <label class="choice">
+            <input type="radio" name="exercise" value="yes">
+            Yes, I had a session!
+        </label>
+
+        <label class="choice">
+            <input type="radio" name="exercise" value="no">
+            No, I didn't exercise.
+        </label>
+
+    </div>
+
+    <!-- Mood -->
+
+    <div class="question">
+        How are you feeling today?
+    </div>
+
+    <div class="rating">
+
+        <label><input type="radio" name="mood" value="1"><span class="m1">1</span></label>
+        <label><input type="radio" name="mood" value="2"><span class="m2">2</span></label>
+        <label><input type="radio" name="mood" value="3"><span class="m3">3</span></label>
+        <label><input type="radio" name="mood" value="4"><span class="m4">4</span></label>
+        <label><input type="radio" name="mood" value="5"><span class="m5">5</span></label>
+        <label><input type="radio" name="mood" value="6"><span class="m6">6</span></label>
+        <label><input type="radio" name="mood" value="7"><span class="m7">7</span></label>
+        <label><input type="radio" name="mood" value="8"><span class="m8">8</span></label>
+        <label><input type="radio" name="mood" value="9"><span class="m9">9</span></label>
+        <label><input type="radio" name="mood" value="10"><span class="m10">10</span></label>
+
+    </div>
+
+    <div class="rating-labels">
+
+        <span>Awful</span>
+        <span>Neutral</span>
+        <span>Amazing</span>
+
+    </div>
+
+<!-- ENERGY -->
+
+<div class="question">
+    How would you describe your energy throughout today?
+</div>
+
+<div class="rating">
+
+<label><input type="radio" name="energy" value="1"><span class="m1">1</span></label>
+<label><input type="radio" name="energy" value="2"><span class="m2">2</span></label>
+<label><input type="radio" name="energy" value="3"><span class="m3">3</span></label>
+<label><input type="radio" name="energy" value="4"><span class="m4">4</span></label>
+<label><input type="radio" name="energy" value="5"><span class="m5">5</span></label>
+<label><input type="radio" name="energy" value="6"><span class="m6">6</span></label>
+<label><input type="radio" name="energy" value="7"><span class="m7">7</span></label>
+<label><input type="radio" name="energy" value="8"><span class="m8">8</span></label>
+<label><input type="radio" name="energy" value="9"><span class="m9">9</span></label>
+<label><input type="radio" name="energy" value="10"><span class="m10">10</span></label>
+
+</div>
+
+<div class="rating-labels">
+<span>Low</span>
+<span>Medium</span>
+<span>High</span>
+</div>
+
+
+<!-- SOCIAL -->
+
+<div class="question">
+    Did you spend quality time with your family or friends today?
+</div>
+
+<div class="exercise-buttons">
+
+<label class="choice">
+<input type="radio" name="social" value="yes">
+Yes, I did.
+</label>
+
+<label class="choice">
+<input type="radio" name="social" value="no">
+No, I didn't.
+</label>
+
+</div>
+
+
+<!-- OUTDOORS -->
+
+<div class="question">
+    Did you get some fresh air outside today?
+</div>
+
+<div class="exercise-buttons">
+
+<label class="choice">
+<input type="radio" name="outside" value="yes">
+Yes, I did.
+</label>
+
+<label class="choice">
+<input type="radio" name="outside" value="no">
+No, I didn't.
+</label>
+
+</div>
+
+
+<!-- SATISFACTION -->
+
+<div class="question">
+    How satisfied were you with today?
+</div>
+
+<div class="rating">
+
+<label><input type="radio" name="satisfaction" value="1"><span class="m1">1</span></label>
+<label><input type="radio" name="satisfaction" value="2"><span class="m2">2</span></label>
+<label><input type="radio" name="satisfaction" value="3"><span class="m3">3</span></label>
+<label><input type="radio" name="satisfaction" value="4"><span class="m4">4</span></label>
+<label><input type="radio" name="satisfaction" value="5"><span class="m5">5</span></label>
+<label><input type="radio" name="satisfaction" value="6"><span class="m6">6</span></label>
+<label><input type="radio" name="satisfaction" value="7"><span class="m7">7</span></label>
+<label><input type="radio" name="satisfaction" value="8"><span class="m8">8</span></label>
+<label><input type="radio" name="satisfaction" value="9"><span class="m9">9</span></label>
+<label><input type="radio" name="satisfaction" value="10"><span class="m10">10</span></label>
+
+</div>
+
+<div class="rating-labels">
+<span>Not at all</span>
+<span>Neutral</span>
+<span>Extremely</span>
+</div>
+</div>
+
+<button id="saveButton">SAVE TODAY</button>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <div class="icon">💡</div>
+
+    <h1>Insights</h1>
+
+    <div class="note">
+        <b>Note:</b> Insights are based on your personal habits.
+        <br><br>
+        You need to log for at least <b>7 days</b> to unlock insights.
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <span class="label">Total days logged</span>
+            <span class="value">0 days</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">Today's date</span>
+            <span class="value">August 7, 2026</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">Average sleep this week</span>
+            <span class="value">-- hours</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">Average hours worked this week</span>
+            <span class="value">-- hours</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">Exercise sessions</span>
+            <span class="value">0</span>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    
+    const firebaseConfig = {
+      apiKey: "your stuff",
+      authDomain: "your stuff",
+      projectId: "your stuff",
+      storageBucket: "your stuff",
+      messagingSenderId: "your stuff",
+      appId: "your stuff"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+    window.db = getFirestore(app);
+    
+    console.log("Firebase connected!");
+    
+    </script>
+    
+<script type="module" src="script.js"></script>
+    
+</body>
+</html>
